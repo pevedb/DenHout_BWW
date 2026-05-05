@@ -1,0 +1,238 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.hero{background:linear-gradient(135deg,#2d6a2d 0%,#4a8c3f 50%,#6aab5e 100%);padding:3rem 2rem;text-align:center;position:relative;overflow:hidden;border-radius:var(--border-radius-lg)}
+.hero-bg{position:absolute;inset:0;opacity:0.08}
+.hero h1{font-size:2.2rem;font-weight:500;color:#fff;margin-bottom:0.5rem;line-height:1.2}
+.hero h1 span{color:#f5d76e}
+.hero p{color:#d4edd4;font-size:1.1rem;margin-bottom:1.5rem;max-width:560px;margin-left:auto;margin-right:auto}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:6px 18px;border-radius:20px;font-size:0.85rem;margin-bottom:1.5rem}
+.cta-btn{display:inline-block;background:#f5d76e;color:#2d4a1e;font-weight:500;padding:14px 32px;border-radius:24px;font-size:1rem;text-decoration:none;cursor:pointer;border:none;transition:transform 0.15s}
+.cta-btn:hover{transform:scale(1.03)}
+.section{padding:2rem 1.5rem;max-width:780px;margin:0 auto}
+.section-title{font-size:1.2rem;font-weight:500;color:var(--color-text-primary);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.section-title .icon{font-size:16px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:1.5rem}
+.benefit-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem;text-align:center}
+.benefit-icon{font-size:16px;margin-bottom:6px}
+.benefit-label{font-size:0.85rem;font-weight:500;color:var(--color-text-primary)}
+.benefit-desc{font-size:0.78rem;color:var(--color-text-secondary);margin-top:4px}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:0 0 2rem}
+.stat-bar{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem}
+.stat-num{font-size:2rem;font-weight:500;color:#3B6D11;white-space:nowrap}
+.stat-label{font-size:0.9rem;color:var(--color-text-secondary);line-height:1.4}
+.progress-wrap{margin-top:8px;background:var(--color-border-tertiary);border-radius:8px;height:8px;width:100%}
+.progress-fill{height:8px;border-radius:8px;background:#639922;width:60%}
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:flex;gap:1rem;padding:0.75rem 0}
+.tl-dot{width:32px;height:32px;border-radius:50%;background:#EAF3DE;border:2px solid #639922;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
+.tl-dot.past{background:#639922;border-color:#3B6D11}
+.tl-dot.next{background:#f5d76e;border-color:#BA7517}
+.tl-content{padding-top:4px}
+.tl-date{font-size:0.78rem;color:var(--color-text-secondary);font-weight:500}
+.tl-title{font-size:0.92rem;font-weight:500;color:var(--color-text-primary)}
+.tl-desc{font-size:0.82rem;color:var(--color-text-secondary);margin-top:2px}
+.tl-line{width:2px;background:var(--color-border-tertiary);margin-left:15px;height:12px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.contact-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem}
+.contact-card h4{font-size:0.9rem;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.contact-card p{font-size:0.82rem;color:var(--color-text-secondary);line-height:1.6}
+.news-item{padding:0.9rem 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.news-item:last-child{border-bottom:none}
+.news-date{font-size:0.75rem;color:var(--color-text-secondary);margin-bottom:2px}
+.news-title{font-size:0.92rem;font-weight:500;color:var(--color-text-primary)}
+.news-text{font-size:0.82rem;color:var(--color-text-secondary);margin-top:3px;line-height:1.5}
+.tag{display:inline-block;background:#EAF3DE;color:#3B6D11;font-size:0.72rem;padding:3px 10px;border-radius:12px;margin-bottom:6px}
+.werkgroep-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
+.wg-member{display:flex;align-items:center;gap:8px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 12px}
+.wg-avatar{width:32px;height:32px;border-radius:50%;background:#C0DD97;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#3B6D11;flex-shrink:0}
+.wg-name{font-size:0.82rem;font-weight:500;color:var(--color-text-primary)}
+.wg-role{font-size:0.72rem;color:var(--color-text-secondary)}
+.example-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:1rem}
+.example-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:0.85rem;border:0.5px solid var(--color-border-tertiary)}
+.example-card .village{font-size:0.78rem;font-weight:500;color:#3B6D11}
+.example-card .result{font-size:0.82rem;color:var(--color-text-secondary);margin-top:3px}
+.footer{background:#2d4a1e;padding:1.5rem;text-align:center;border-radius:var(--border-radius-lg);margin-top:2rem}
+.footer p{color:#a8c98a;font-size:0.82rem}
+.footer strong{color:#d4edd4}
+.nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:1rem 1rem 0;margin-bottom:0.5rem}
+.nav a{font-size:0.8rem;color:#3B6D11;text-decoration:none;padding:5px 12px;border-radius:16px;border:0.5px solid #639922;background:transparent;cursor:pointer}
+.nav a:hover{background:#EAF3DE}
+.highlight-box{background:#EAF3DE;border-left:3px solid #639922;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;padding:0.9rem 1rem;margin-bottom:1rem}
+.highlight-box p{font-size:0.9rem;color:#27500A;line-height:1.5}
+.next-badge{display:inline-block;background:#f5d76e;color:#412402;font-size:0.72rem;font-weight:500;padding:3px 10px;border-radius:12px;margin-left:8px}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">BuurtWarmteWijzer Den Hout — informatieve landingspagina voor het lokale energie-initiatief</h2>
+
+<nav class="nav" aria-label="Navigatie">
+  <a onclick="document.getElementById('waarom').scrollIntoView({behavior:'smooth'})">Waarom</a>
+  <a onclick="document.getElementById('oplevert').scrollIntoView({behavior:'smooth'})">Wat levert het op</a>
+  <a onclick="document.getElementById('werkgroep').scrollIntoView({behavior:'smooth'})">Werkgroep</a>
+  <a onclick="document.getElementById('nieuws').scrollIntoView({behavior:'smooth'})">Nieuws</a>
+  <a onclick="document.getElementById('planning').scrollIntoView({behavior:'smooth'})">Planning</a>
+  <a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Werkgroep Energie &middot; Dorpsbelang Den Hout</div>
+  <h1>Samen Grip op onze <span>Energie</span> in Den Hout</h1>
+  <p>De BuurtWarmteWijzer geeft jou in 15 minuten inzicht in jouw woning &mdash; zodat Den Hout samen de energietransitie kan vormgeven.</p>
+  <button class="cta-btn" onclick="document.getElementById('doemee').scrollIntoView({behavior:'smooth'})">Doe mee &rarr;</button>
+</div>
+
+<div class="section" id="waarom">
+  <p class="section-title"><span class="icon">&#128293;</span> Waarom dit voor Den Hout</p>
+  <div class="highlight-box">
+    <p><strong>De BuurtWarmteWijzer</strong> is een vrijblijvend, duidelijk instrument waarmee bewoners van Den Hout samen ontdekken welke energiestappen het beste passen bij hun woning en wensen &mdash; klaar voor 2050.</p>
+  </div>
+  <div class="card-grid">
+    <div class="benefit-card"><div class="benefit-icon">&#127968;</div><div class="benefit-label">Grip op energiekosten</div><div class="benefit-desc">Inzicht in wat jouw woning kost &amp; kan besparen</div></div>
+    <div class="benefit-card"><div class="benefit-icon">&#127881;</div><div class="benefit-label">Comfortabel wonen</div><div class="benefit-desc">Beter geïsoleerd, aangenamer klimaat in huis</div></div>
+    <div class="benefit-card"><div class="benefit-icon">&#127758;</div><div class="benefit-label">Klaar voor 2050</div><div class="benefit-desc">Toekomstbestendig dorp, samen georganiseerd</div></div>
+    <div class="benefit-card"><div class="benefit-icon">&#128101;</div><div class="benefit-label">Jij houdt de regie</div><div class="benefit-desc">Open, transparant, voor en door Den Hout</div></div>
+  </div>
+  <p style="font-size:0.85rem;color:var(--color-text-secondary)">We kijken naar: isolatie &middot; warmtepomp &middot; energieopslag &middot; zonnepanelen</p>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="oplevert">
+  <p class="section-title"><span class="icon">&#9889;</span> Wat levert het op</p>
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:1.5rem">
+    <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+      <div style="font-size:16px">&#128176;</div>
+      <div><strong style="font-size:0.92rem">Kostenoverzicht op maat</strong><p style="font-size:0.82rem;color:var(--color-text-secondary);margin-top:2px">Je ziet precies wat investeringen kosten en opleveren voor jóuw woning.</p></div>
+    </div>
+    <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+      <div style="font-size:16px">&#127968;</div>
+      <div><strong style="font-size:0.92rem">Meer comfort</strong><p style="font-size:0.82rem;color:var(--color-text-secondary);margin-top:2px">Betere isolatie betekent minder tocht, stabielere temperatuur en lagere energierekening.</p></div>
+    </div>
+    <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+      <div style="font-size:16px">&#127807;</div>
+      <div><strong style="font-size:0.92rem">Duurzaam dorp</strong><p style="font-size:0.82rem;color:var(--color-text-secondary);margin-top:2px">Hoe meer bewoners meedoen, hoe beter we samen de toekomst van Den Hout kunnen vormgeven.</p></div>
+    </div>
+    <div class="card" style="display:flex;gap:12px;align-items:flex-start">
+      <div style="font-size:16px">&#128200;</div>
+      <div><strong style="font-size:0.92rem">Collectieve inkoopkracht</strong><p style="font-size:0.82rem;color:var(--color-text-secondary);margin-top:2px">Gezamenlijk aanpakken levert betere deals op voor isolatie en duurzame installaties.</p></div>
+    </div>
+  </div>
+  <p class="section-title" style="font-size:1rem;margin-top:1.5rem">Andere dorpen gingen je voor</p>
+  <div class="example-grid">
+    <div class="example-card"><div class="village">Boekel, NB</div><div class="result">82% huishoudens deed mee — collectieve inkoop warmtepomp bespaard gem. &euro;1.200</div></div>
+    <div class="example-card"><div class="village">Giethoorn, OV</div><div class="result">Dorpsbrede isolatiecampagne: gem. energielabel van D naar B in 2 jaar</div></div>
+    <div class="example-card"><div class="village">Borger, DR</div><div class="result">BuurtWarmteWijzer-aanpak: 140 woningen geanalyseerd, 60% stappenplan gestart</div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="werkgroep">
+  <p class="section-title"><span class="icon">&#128101;</span> Voor en door Den Hout</p>
+  <p style="font-size:0.88rem;color:var(--color-text-secondary);margin-bottom:1rem">Vanuit onze eigen Werkgroep Energie &mdash; dorpsgenoten helpen dorpsgenoten.</p>
+  <div class="werkgroep-row">
+    <div class="wg-member"><div class="wg-avatar">AJ</div><div><div class="wg-name">Annet Jansen</div><div class="wg-role">Coördinator</div></div></div>
+    <div class="wg-member"><div class="wg-avatar">PV</div><div><div class="wg-name">Peter van Dijk</div><div class="wg-role">Technisch adviseur</div></div></div>
+    <div class="wg-member"><div class="wg-avatar">ML</div><div><div class="wg-name">Miriam Loos</div><div class="wg-role">Communicatie</div></div></div>
+    <div class="wg-member"><div class="wg-avatar">HS</div><div><div class="wg-name">Hans Smeets</div><div class="wg-role">Financiën</div></div></div>
+  </div>
+  <div class="card" style="background:var(--color-background-secondary);margin-top:0.5rem">
+    <p style="font-size:0.82rem;color:var(--color-text-secondary);font-style:italic;line-height:1.6">"Wij zijn gewone bewoners van Den Hout die geloven dat we samen meer bereiken. De BuurtWarmteWijzer is ons instrument om iedereen eerlijk en transparant te informeren." &mdash; Werkgroep Energie</p>
+  </div>
+  <p style="font-size:0.75rem;color:var(--color-text-secondary);margin-top:0.75rem">Foto's van de werkgroep en bijeenkomsten worden hier geplaatst zodra beschikbaar.</p>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="nieuws">
+  <p class="section-title"><span class="icon">&#128202;</span> Nieuws &amp; updates</p>
+  <div class="stat-bar">
+    <div class="stat-num">120</div>
+    <div style="flex:1">
+      <div class="stat-label"><strong>huishoudens doen al mee</strong> &mdash; van de ~280 in Den Hout</div>
+      <div class="progress-wrap"><div class="progress-fill"></div></div>
+      <div style="font-size:0.72rem;color:var(--color-text-secondary);margin-top:4px">43% &mdash; help ons richting 200!</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="news-item">
+      <div class="news-date">21 april 2026</div>
+      <div class="news-title">Activatiebrieven verstuurd naar alle huishoudens</div>
+      <div class="news-text">Alle bewoners van Den Hout ontvangen een brief met hun persoonlijke activatiecode voor de BuurtWarmteWijzer.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">15 april 2026</div>
+      <div class="news-title">Werkgroep presenteert plan aan Dorpsbelang</div>
+      <div class="news-text">Het plan voor de energietransitie is gepresenteerd en goedgekeurd door het bestuur van Dorpsbelang Den Hout.</div>
+    </div>
+    <div class="news-item">
+      <div class="news-date">2 maart 2026</div>
+      <div class="news-title">Oprichting Werkgroep Energie</div>
+      <div class="news-text">Vier bewoners vormen de werkgroep en starten de voorbereidingen voor de BuurtWarmteWijzer in Den Hout.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="planning">
+  <p class="section-title"><span class="icon">&#128197;</span> Planning &amp; activiteiten</p>
+  <div class="card">
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot past" style="font-size:11px;color:#fff">&#10003;</div>
+        <div class="tl-content"><div class="tl-date">Mei 2026</div><div class="tl-title">Brief met activatiecode</div><div class="tl-desc">Alle huishoudens ontvangen hun persoonlijke code per post.</div></div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="tl-item">
+        <div class="tl-dot next">!</div>
+        <div class="tl-content"><div class="tl-date">1 juni 2026 &mdash; 19:30 uur<span class="next-badge">Eerstvolgende</span></div><div class="tl-title">Informatieavond in het Dorpshuis</div><div class="tl-desc">Kom langs, stel vragen en ontdek wat de BuurtWarmteWijzer voor jouw woning betekent. Vrij toegankelijk.</div></div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="tl-item">
+        <div class="tl-dot" style="font-size:11px;color:#639922">&#9679;</div>
+        <div class="tl-content"><div class="tl-date">Zomer 2026</div><div class="tl-title">Inloopspreekuren Dorpshuis</div><div class="tl-desc">Wekelijkse inloopavonden voor vragen en hulp bij invullen.</div></div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="tl-item">
+        <div class="tl-dot" style="font-size:11px;color:#639922">&#9679;</div>
+        <div class="tl-content"><div class="tl-date">Najaar 2026</div><div class="tl-title">Oplossingen en keuzes in beeld</div><div class="tl-desc">Presentatie van de dorpsbrede resultaten en concrete vervolgstappen per woningtype.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<div class="section" id="doemee" style="text-align:center;padding-bottom:0.5rem">
+  <p class="section-title" style="justify-content:center"><span class="icon">&#128241;</span> Doe mee</p>
+  <p style="font-size:0.95rem;color:var(--color-text-secondary);margin-bottom:1.5rem;max-width:500px;margin-left:auto;margin-right:auto">Jouw woning. Jouw keuze. Ons dorp. Ontvang je activatiecode via de brief, of vraag hem aan via onderstaande contactgegevens.</p>
+  <button class="cta-btn" onclick="sendPrompt('Maak een aanmeldformulier voor de BuurtWarmteWijzer waarbij bewoners hun naam, adres en e-mailadres kunnen invullen')">Aanmeldformulier maken &nbsp;&#8599;</button>
+</div>
+
+<hr class="divider" style="margin-top:2rem">
+
+<div class="section" id="contact">
+  <p class="section-title"><span class="icon">&#128222;</span> Contact</p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h4>Helpdesk BuurtWarmteWijzer</h4>
+      <p>Vragen over de tool, je activatiecode of jouw resultaten?<br><br>&#128231; energie@denhout.nl<br>&#128222; 06 &mdash; XX XX XX XX<br>&#128337; Ma, woe, vr 10:00&ndash;12:00</p>
+    </div>
+    <div class="contact-card">
+      <h4>Inloop Dorpshuis Den Hout</h4>
+      <p>Loop gewoon binnen &mdash; de werkgroep helpt je persoonlijk.<br><br>&#127968; Dorpshuis Den Hout<br>Dorpsstraat 1, Den Hout<br>&#128337; Elke dinsdag 19:00&ndash;20:30<br><em style="font-size:0.75rem">(vanaf juni 2026)</em></p>
+    </div>
+    <div class="contact-card">
+      <h4>Werkgroep Energie</h4>
+      <p>Namens Dorpsbelang Den Hout<br><br>&#128139; Stuur ons een bericht via het contactformulier of spreek ons aan tijdens dorpsactiviteiten.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>BuurtWarmteWijzer &mdash; Den Hout</strong>
+  <p style="margin-top:4px">Een initiatief van Werkgroep Energie &middot; Dorpsbelang Den Hout &middot; 2026</p>
+</div>
